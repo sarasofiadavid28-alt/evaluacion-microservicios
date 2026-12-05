@@ -19,11 +19,13 @@ flowchart LR
 
 El servicio de autenticación **firma** el JWT (HS256); los otros dos lo **verifican por sí mismos** con el mismo `JWT_SECRET` y responden `401` si falta, es falso o expiró. Ningún servicio consulta las tablas de otro: reportes obtiene los datos por HTTPS desde gestión (`GET /api/usuarios/completo`).
 
-| Microservicio | Rama | Plataforma | Dirección pública | Puerto local | Datos |
+| Microservicio | Rama | Servicio en Render | Dirección pública | Puerto local | Datos |
 |---|---|---|---|---|---|
-| Autenticación | `srv-autenticacion` | _COMPLETAR (Render/Vercel)_ | _https://COMPLETAR_ | 3001 | esquema `authentication` |
-| Gestión de personal | `srv-gestion` | _COMPLETAR_ | _https://COMPLETAR_ | 3000 | esquema `personal_management` |
-| Reportes | `srv-reportes` | _COMPLETAR_ | _https://COMPLETAR_ | 3002 | sin base propia |
+| Autenticación | `srv-autenticacion` | Render · `srv-autenticacion` | https://srv-autenticacion-11sl.onrender.com | 3001 | esquema `authentication` |
+| Gestión de personal | `srv-gestion` | Render · `srv-gestion-sena` | https://srv-gestion-sena.onrender.com | 3000 | esquema `personal_management` |
+| Reportes | `srv-reportes` | Render · `srv-reportes` | https://srv-reportes-3j7q.onrender.com | 3002 | sin base propia |
+
+El nombre del servicio en Render puede diferir del de la rama; lo que se despliega siempre es la rama indicada en la columna **Rama**.
 
 La rama `main` (esta) contiene el README, los scripts SQL, la colección de Postman y las evidencias. **No se despliega** y las ramas de servicio no se fusionan entre sí ni en `main`.
 
@@ -188,3 +190,16 @@ npm install pdfkit
 - Scripts SQL: `parametrization/script_postgresql.sql`.
 - Evidencias: `docs/evidencias/` y reporte de ejemplo `docs/reporte_ejemplo.pdf`.
 - Las credenciales de la cuenta de prueba se entregan al instructor por un medio privado (no están en este repositorio).
+
+## 11. Estado de la entrega
+
+| Funcionalidad | Estado |
+|---|---|
+| Tres microservicios desplegados en Render, cada uno desde su rama | Funcionando |
+| Registro, verificación por correo (EmailJS) e ingreso con correo | Funcionando |
+| Ingreso con Google (OAuth 2.0, `state`, código de un solo uso) | Funcionando |
+| Ingreso con Facebook (OAuth 2.0) | Implementado en el código; credenciales de la app de Facebook pendientes de configurar |
+| CRUD de personas, teléfonos, redes sociales y perfiles | Funcionando |
+| Reporte PDF (`GET /api/reportes/personas`) | Funcionando; ejemplo en `docs/reporte_ejemplo.pdf` |
+
+La cuenta de prueba ya verificada se entrega al instructor por un medio privado.
